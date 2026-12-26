@@ -1,0 +1,160 @@
+/* fonts and colors */
+@font-face{font-family:"Latin Modern Roman";font-display:swap;src:url(assets/fonts/lm-roman.woff2) format("woff2")}
+@font-face{font-family:"Latin Modern Roman";font-weight:700;font-display:swap;src:url(assets/fonts/lm-roman-bold.woff2) format("woff2")}
+@font-face{font-family:"Latin Modern Sans";font-display:swap;src:url(assets/fonts/lm-sans.woff2) format("woff2")}
+@font-face{font-family:"Latin Modern Sans";font-weight:700;font-display:swap;src:url(assets/fonts/lm-sans-bold.woff2) format("woff2")}
+@font-face{font-family:"Latin Modern Math";font-style:italic;font-display:swap;src:url(assets/fonts/math-italic.woff2?v=14) format("woff2")}
+@font-face{font-family:"Latin Modern Math Full";font-display:swap;src:url(assets/fonts/lm-math.woff2?v=21) format("woff2")}
+:root{--slide:.6s cubic-bezier(.45,.05,.15,1);--left:min(320px,38vw);color-scheme:light;--bg:#fff;--ink:#000;--strong:#000;--soft:#444;--line:#d4d4d4;--topic:#999;--dash:#b8b8b8;--pos:#2c5f9e;--hot:#d0021b;--nvidia:#4f8000;--ut:#bf5700;--card:#fff;--lift:0 1px 3px rgba(0,0,0,.1);--lift2:0 4px 18px rgba(0,0,0,.09);--sun:block;--moon:none}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171612;--ink:#eee7dd;--strong:#f7f2e9;--soft:#a89d91;--line:#4b4640;--topic:#7a7268;--dash:#57514a;--pos:#8ab7f2;--hot:#ff7a72;--nvidia:#76b900;--ut:#dd7a2b;--card:#201f1b;--lift:0 1px 3px rgba(0,0,0,.5);--lift2:0 4px 18px rgba(0,0,0,.45);--sun:none;--moon:block}}
+@media screen{:root[data-theme=dark]{color-scheme:dark;--bg:#171612;--ink:#eee7dd;--strong:#f7f2e9;--soft:#a89d91;--line:#4b4640;--topic:#7a7268;--dash:#57514a;--pos:#8ab7f2;--hot:#ff7a72;--nvidia:#76b900;--ut:#dd7a2b;--card:#201f1b;--lift:0 1px 3px rgba(0,0,0,.5);--lift2:0 4px 18px rgba(0,0,0,.45);--sun:none;--moon:block}}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.56 "Latin Modern Roman",Georgia,"Times New Roman",serif;text-wrap:pretty}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--pos);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--pos);outline-offset:3px}
+
+main{position:relative;max-width:880px;margin:auto;padding:clamp(40px,10vh,96px) 24px 56px}
+h1{padding-right:52px;font-size:42px;line-height:1.1;font-weight:400;color:var(--strong)}
+/* Chinese name: characters by Zhao Mengfu, from his scroll of the Luoshen fu (1300) */
+.zh{height:46px;margin:-6px 0 -6px 6px;vertical-align:-3px;fill:currentColor}
+h2{font-size:28px;line-height:1.2;font-weight:400;color:var(--strong);margin-top:84px;padding-top:28px;border-top:1px solid var(--topic)}
+i{font-family:"Latin Modern Math","Latin Modern Roman",serif;line-height:0}
+#theme{position:absolute;top:clamp(47px,calc(10vh + 7px),103px);right:24px;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
+#theme:hover{border-color:var(--soft)}
+#theme svg{width:18px;height:18px;margin:auto;fill:none;stroke:var(--soft);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun{display:var(--sun)}#theme .moon{display:var(--moon)}
+
+/* header */
+header p:not(.meta){margin-top:22px;font-size:17.5px;line-height:1.6;text-align:justify;text-wrap:wrap}
+header ul{margin-top:8px;padding-left:22px;list-style:disc;font-size:17.5px;line-height:1.6}
+header li{margin-top:3px;padding-left:2px}
+header li::marker{color:var(--soft)}
+header ul+p:not(.meta){margin-top:16px}
+.ut{width:82px;height:23px;margin:-4px 1px -4px 0;vertical-align:-3.4px;color:var(--ut)}
+.nvidia{width:104px;height:19px;margin:-2px 1px;vertical-align:-.9px;color:var(--strong)}
+header p a:not(.dept){white-space:nowrap}
+header .dept{color:var(--ut)}
+.green{color:var(--nvidia)}
+
+/* small text */
+.meta,dt,footer,.more,figcaption{font:400 15px/1.55 "Latin Modern Sans",Helvetica,Arial,sans-serif}
+.meta{color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 20px}
+.meta a{color:inherit;white-space:nowrap}
+.meta a:hover{color:var(--pos)}
+.meta .hot{color:var(--hot);font-weight:700}
+.meta svg{width:15px;height:15px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.meta .hot svg{stroke-width:2.1}
+.stars{margin-left:9px}
+.meta .stars svg{width:13px;height:13px;margin-right:3px;vertical-align:-1px}
+.solid{fill:currentColor;stroke:none}
+/* contact row */
+header .meta{margin-top:26px;gap:8px 22px;align-items:center;font:17.5px/1.6 "Latin Modern Roman",Georgia,serif}
+header .meta a{color:var(--strong)}
+header .meta a:hover{color:var(--pos)}
+header .meta a:first-child{margin-right:6px}
+header .meta svg{width:21px;height:21px;margin:0 8px 0 -2px;vertical-align:-4px}
+header .icon svg{display:block;position:relative;top:1px;width:21px;height:21px;margin:0}
+header .icon:last-child svg{width:19px;height:19px}
+header .icon:nth-child(2) svg{width:25px;height:25px}
+
+/* works */
+article{display:grid;grid-template-columns:var(--left) minmax(0,1fr);column-gap:32px;align-items:center;margin-top:36px}
+article+article{margin-top:32px;padding-top:32px;border-top:1px dashed var(--dash)}
+.pic{position:relative;display:block;overflow:hidden;border-radius:4px;background:#fff}
+.pic img{width:100%}
+.pic iframe{display:block;width:100%;aspect-ratio:900/510;border:0}
+.pic iframe+a{position:absolute;inset:0}
+h3{font-size:20px;line-height:1.35;font-weight:700;color:var(--strong)}
+h3 a{color:inherit}
+h3 a:hover{color:var(--pos)}
+h3 a::after{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 10 10' fill='none' stroke='%23888' stroke-width='1.2'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");display:inline-block;width:0;text-indent:7px}
+.by{margin-top:6px;font-size:16px;line-height:1.5;color:var(--soft)}
+.by b,.meta b{font-weight:400;color:var(--ink)}
+.by a{color:inherit}
+.by a:hover{color:var(--pos)}
+article .meta{margin-top:8px;align-items:baseline}
+article .meta b,.venue{font-size:17px}
+.m{white-space:nowrap}
+.m sup,.m sub{font-size:.7em;line-height:0}
+
+/* overview */
+.more{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:3px 13px 3px 15px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);box-shadow:var(--lift);cursor:pointer;transition:color .2s,border-color .2s,box-shadow .2s,transform .2s}
+.more:hover,.more[aria-expanded=true]{border-color:var(--pos);color:var(--pos)}
+.more:hover{box-shadow:var(--lift2);transform:translateY(-1px)}
+.more svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--slide)}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.fold{grid-column:1/-1;margin:0 -20px;display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--slide)}
+.fold>div{overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
+.fold>div>div{margin:20px 20px 26px;padding:24px 30px 26px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--lift2);opacity:0;transform:translateY(-10px);transition:opacity .3s,transform var(--slide)}
+.fold.open{grid-template-rows:1fr}
+.fold.open>div{visibility:visible;transition-delay:0s}
+.fold.open>div>div{opacity:1;transform:none;transition:opacity .5s .12s,transform var(--slide)}
+.fold p{font-size:17px;line-height:1.6;text-align:justify;text-wrap:pretty}
+.fold p+p,.fold .eq+p{margin-top:14px}
+math{font-family:"Latin Modern Math Full",math;font-size:19px;color:var(--strong)}
+.m math{font-size:1em}
+math .pos{color:var(--pos)}math .neg{color:var(--hot)}
+.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 30px;margin:16px 0;padding:4px 0;overflow:auto hidden}
+.eq math{flex:none;margin:0}
+.eq.one{gap:8px 4px}
+.eq+.eq{margin-top:-4px}
+figure{margin:24px auto 0}
+figure img{width:100%;border-radius:4px;background:#fff}
+figure.two>div{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+figure.two span{display:block;margin-top:6px;text-align:center;font:700 15px/1.4 "Latin Modern Sans",Helvetica,Arial,sans-serif}
+figcaption{margin-top:10px;color:var(--soft);text-align:center;text-wrap:balance}
+.fold ol{margin:0;padding-left:24px;columns:2;column-gap:32px;font-size:17px;line-height:1.8}
+.fold ul{margin:8px 0 0;padding-left:24px;list-style:disc;font-size:17px;line-height:1.6;text-align:justify;text-wrap:pretty}
+.fold ul li{padding-left:2px}
+.fold ul li+li{margin-top:5px}
+.fold ul+p{margin-top:14px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin:22px 0 26px}
+.posts img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:4px}
+.posts>div{display:flex;flex-direction:column}
+.f{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 0;margin-top:8px}
+.f math{flex:none;display:inline-block;margin:0;font-size:16px}
+.tex{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;color:var(--strong)}
+.tex math{margin:0;font-size:16.5px}
+h4{margin:12px 0 0;font-size:17px;line-height:1.4;font-weight:700}
+.posts p{margin-top:2px;font-size:16px;line-height:1.5;text-align:left}
+.fold figure+p{margin-top:26px}
+.fold li::marker{color:var(--soft)}
+dl{display:grid;grid-template-columns:136px 1fr;gap:6px 28px;align-items:baseline;margin:24px 0 0}
+dd{margin:0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:84px;padding-top:20px;border-top:1px solid var(--topic);color:var(--soft)}
+
+/* narrow screens */
+@media(max-width:860px){
+  header h1+p:not(.meta){text-align:left}
+  article .meta b,article .meta .venue{flex-basis:100%}
+}
+@media(max-width:700px){
+  article{display:block}
+  .pic{margin-bottom:16px}
+  article .meta{gap:2px clamp(8px,calc((100vw - 330px)/3),18px)}
+}
+@media(max-width:600px){
+  .fold p,.fold ul{hyphens:auto;text-wrap:wrap}
+  .fold>div>div{padding:18px 17px 20px}
+  .eq math{font-size:min(18px,calc((100vw - 86px)/18.500))}
+  .fold ol,.posts{columns:1;grid-template-columns:1fr}
+  figure.two>div{grid-template-columns:1fr;max-width:300px;margin:auto}
+  .f math{font-size:min(16px,calc((100vw - 84px)/16.500))}
+  .tex math{font-size:min(16.5px,calc((100vw - 84px)/19.800))}
+  h1{padding-right:44px;font-size:34px}
+  .zh{height:28px;margin:-2px 0 -2px 1px;vertical-align:-2px}
+  header h1+p+p{hyphens:auto}
+  h2{margin-top:72px}
+  h3{font-size:19px}
+  #theme{top:clamp(44px,calc(10vh + 4px),100px)}
+  dl{grid-template-columns:118px 1fr;column-gap:16px}
+}
+@media(prefers-reduced-motion:reduce){.more svg,.fold,.fold>div,.fold>div>div,.fold.open>div>div{transition:none}}
+@media print{.more{display:none}.fold{grid-template-rows:1fr}.fold>div{visibility:visible}.fold>div>div{opacity:1;transform:none}}
