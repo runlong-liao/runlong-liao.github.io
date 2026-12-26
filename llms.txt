@@ -1,0 +1,16 @@
+# Runlong Liao
+
+> PhD student at UT Austin, advised by Qiang Liu, and research intern at NVIDIA Cosmos Lab. Flow and diffusion models, and algorithms and architectures of LLMs.
+
+- [Homepage](https://runlong-liao.github.io/)
+
+## People who inspire me
+
+- [Lizhang Chen](https://l-z-chen.github.io/)
+- [Baiyu Su](https://baiyu-su.github.io/)
+- [Kaizhao Liang](https://kyleliang919.github.io/)
+- [Bo Liu](https://cranial-xix.github.io/)
+- [Junxiong Wang](https://jxiw.github.io/)
+- [Yuanzhi Zhu](https://yuanzhi-zhu.github.io/about/)
+- [Xixi Hu](https://hxixixh.github.io/)
+- [Xingchao Liu](https://gnobitab.github.io/)
