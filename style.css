@@ -77,6 +77,7 @@ h3 a:hover{color:var(--pos)}
 h3 a::after{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 10 10' fill='none' stroke='%23888' stroke-width='1.2'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");display:inline-block;width:0;text-indent:7px}
 .by{margin-top:6px;font-size:16px;line-height:1.5;color:var(--soft)}
 .by b,.meta b{font-weight:400;color:var(--ink)}
+.by b{color:var(--pos)}
 .by a{color:inherit}
 .by a:hover{color:var(--pos)}
 article .meta{margin-top:8px;align-items:baseline}
