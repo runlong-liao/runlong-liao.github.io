@@ -23,7 +23,7 @@
     const name = paper(document.elementFromPoint(innerWidth / 2, innerHeight / 2));
     if (name) read[name] = (read[name] || 0) + 1;
   }, 1000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) end(); else view(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) end(); else { active = Date.now(); view(); } });
   addEventListener('pagehide', end);
   const act = e => {
     const more = e.target.closest?.('.more[aria-expanded=true]'), link = e.target.closest?.('a[href]');
